@@ -1,13 +1,24 @@
 [project]
 name = "aml-simulation"
 version = "0.1.0"
-description = "Add your description here"
+description = "Simulation of anti-money-laundering (AML) mechanisms for blockchain transactions"
 readme = "README.md"
 authors = [
     { name = "Nguyễn Văn Thịnh", email = "thinhtabingo@gmail.com" }
 ]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "cryptography>=51.0.1",
+    "eth-tester>=0.12",
+    "networkx>=3.7",
+    "pandas>=3.1.2",
+    "plotly>=7.2.0",
+    "py-evm>=0.12.0b2,<0.13",
+    "py-solc-x>=2.1.0",
+    "pyvis>=0.3.2",
+    "streamlit>=1.68.0",
+    "web3>=7,<8",
+]
 
 [project.scripts]
 aml-simulation = "aml_simulation:main"
@@ -15,3 +26,20 @@ aml-simulation = "aml_simulation:main"
 [build-system]
 requires = ["uv_build>=0.13.6,<0.14.0"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[tool.uv]
+# eth-tester 0.14 is only published as a beta; allow pre-releases when resolving.
+prerelease = "allow"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning:websockets.*", "ignore::ResourceWarning"]
+
+[tool.ruff]
+line-length = 100
